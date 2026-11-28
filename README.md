@@ -95,6 +95,31 @@ and security recommendations.
 - Git
 - GitHub
 
+
+## 📸 Project Screenshots
+
+### 1. Cyber Sentinel Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+### 2. Multi-Agent AI Architecture
+
+![AI Architecture](screenshots/architecture.png)
+
+### 3. Threat Investigation Results
+
+![Investigation](screenshots/investigation.png)
+
+### 4. Threat Analytics
+
+![Analytics](screenshots/analytics.png)
+
+### 5. Semantic Knowledge Graph
+
+![Knowledge Graph](screenshots/knowledge-graph.png)
+
+---
+
 ## 📁 Project Structure
 
     AI_Cybersecurity_Threat_Investigator/
