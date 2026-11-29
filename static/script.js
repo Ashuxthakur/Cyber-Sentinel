@@ -572,3 +572,260 @@ updateMotion();
 // Initialize Dashboard
 
 loadHistory();
+
+
+// ========================================
+// QUICK SCAN MODE
+// ========================================
+
+(() => {
+
+    const quickForm = document.getElementById("quick-scan-form");
+
+    const urlTab = document.getElementById("url-tab");
+    const fileTab = document.getElementById("file-tab");
+
+    const scanType = document.getElementById("scan-type");
+
+    const urlSection = document.getElementById("quick-url-section");
+    const fileSection = document.getElementById("quick-file-section");
+
+    const urlInput = document.getElementById("quick-url");
+    const fileInput = document.getElementById("quick-file");
+
+    const scanButton = document.getElementById("quick-scan-button");
+
+    const loading = document.getElementById("quick-scan-loading");
+    const resultBox = document.getElementById("quick-scan-result");
+    const errorBox = document.getElementById("quick-scan-error");
+
+    if (!quickForm) return;
+
+    function switchScanMode(mode) {
+
+        scanType.value = mode;
+
+        const isURL = mode === "url";
+
+        urlTab.classList.toggle("active", isURL);
+        fileTab.classList.toggle("active", !isURL);
+
+        urlSection.hidden = !isURL;
+        fileSection.hidden = isURL;
+
+        urlInput.required = isURL;
+        urlInput.disabled = !isURL;
+
+        fileInput.required = !isURL;
+        fileInput.disabled = isURL;
+
+        resultBox.hidden = true;
+        errorBox.hidden = true;
+    }
+
+    urlTab.addEventListener("click", () => {
+        switchScanMode("url");
+    });
+
+    fileTab.addEventListener("click", () => {
+        switchScanMode("file");
+    });
+
+    quickForm.addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        resultBox.hidden = true;
+        errorBox.hidden = true;
+
+        const formData = new FormData(quickForm);
+
+        loading.hidden = false;
+
+        scanButton.disabled = true;
+        urlTab.disabled = true;
+        fileTab.disabled = true;
+        urlInput.disabled = true;
+        fileInput.disabled = true;
+
+        scanButton.textContent = "Scanning...";
+
+        try {
+
+            const response = await fetch("/quick-scan", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || data.error) {
+                throw new Error(data.error || "Scan failed");
+            }
+
+            displayQuickResult(data);
+
+        } catch (error) {
+
+            errorBox.textContent = error.message;
+            errorBox.hidden = false;
+
+        } finally {
+
+            loading.hidden = true;
+
+            scanButton.disabled = false;
+            urlTab.disabled = false;
+            fileTab.disabled = false;
+
+            urlInput.disabled = scanType.value !== "url";
+            fileInput.disabled = scanType.value !== "file";
+
+            scanButton.textContent = "⚡ Start Quick Scan";
+        }
+    });
+
+    function displayQuickResult(data) {
+
+        const scoreElement = document.getElementById("quick-score");
+        const riskElement = document.getElementById("quick-risk");
+        const progressBar = document.getElementById("quick-progress-bar");
+        const reasonsList = document.getElementById("quick-reasons");
+
+        const recommendation = document.getElementById(
+            "quick-recommendation"
+        );
+
+        const fileDetails = document.getElementById(
+            "quick-file-details"
+        );
+
+        const score = Math.max(
+            0, Math.min(100, Number(data.score) || 0)
+        );
+
+        let color;
+        let riskClass;
+
+        if (score >= 50) {
+
+            color = "#ef4444";
+            riskClass = "high";
+
+        } else if (score >= 20) {
+
+            color = "#eab308";
+            riskClass = "medium";
+
+        } else {
+
+            color = "#22c55e";
+            riskClass = "low";
+        }
+
+        scoreElement.textContent = score + "/100";
+        scoreElement.style.color = color;
+
+        riskElement.textContent = data.risk;
+        riskElement.className = "quick-risk-badge " + riskClass;
+
+        progressBar.style.width = "0%";
+        progressBar.style.background = color;
+
+        reasonsList.replaceChildren();
+
+        if (data.reasons && data.reasons.length > 0) {
+
+            data.reasons.forEach(reason => {
+
+                const li = document.createElement("li");
+
+                li.textContent = reason;
+
+                reasonsList.appendChild(li);
+            });
+
+        } else {
+
+            const li = document.createElement("li");
+
+            li.textContent = "No major warning signs detected.";
+
+            reasonsList.appendChild(li);
+        }
+
+        recommendation.textContent = data.recommendation || "";
+
+        fileDetails.replaceChildren();
+
+        if (data.scan_type === "file") {
+
+            const details = [
+                "Filename: " + data.filename,
+                "File Size: " + data.size + " bytes",
+                "SHA-256: " + data.hash
+            ];
+
+            details.forEach(detail => {
+
+                const p = document.createElement("p");
+
+                p.textContent = detail;
+
+                fileDetails.appendChild(p);
+            });
+        }
+
+        resultBox.hidden = false;
+
+        requestAnimationFrame(() => {
+
+            requestAnimationFrame(() => {
+
+                progressBar.style.width = score + "%";
+            });
+        });
+    }
+
+    switchScanMode("url");
+
+})();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

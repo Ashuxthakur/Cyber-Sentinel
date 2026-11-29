@@ -1,20 +1,15 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cyber Sentinel | AI Threat Investigator</title>
-
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
-
-    <!-- Sidebar -->
 
     <aside class="sidebar">
 
@@ -25,8 +20,10 @@
 
         <nav>
             <a href="#dashboard">▦ Dashboard</a>
-            <a href="#investigation">◎ Investigation</a>
+            <a href="#quick-scan">⚡ Quick Scan</a>
+            <a href="#investigation">◎ Advanced Investigation</a>
             <a href="#results">◈ Threat Analysis</a>
+            <a href="#analytics">▦ Threat Analytics</a>
             <a href="#knowledge">◇ Knowledge Graph</a>
             <a href="#history">▤ Incident History</a>
         </nav>
@@ -34,16 +31,12 @@
         <div class="sidebar-footer">
             <p>AI SECURITY ENGINE</p>
             <p>Symbolic AI + Machine Learning</p>
-            <p>Version 1.0</p>
+            <p>Version 2.0</p>
         </div>
 
     </aside>
 
-    <!-- Main Content -->
-
     <main class="main-content">
-
-        <!-- Dashboard -->
 
         <section id="dashboard">
 
@@ -57,9 +50,7 @@
 
                     <h1>Intelligence meets security.</h1>
 
-                    <p>
-                        AI Cybersecurity Threat Investigator
-                    </p>
+                    <p>AI Cybersecurity Threat Investigator</p>
 
                     <p class="hero-description">
                         Multi-agent intelligence.
@@ -67,10 +58,17 @@
                         Automated security investigation.
                     </p>
 
-                    <a href="#investigation"
-                       class="hero-button">
-                        ◈ Start Investigation
-                    </a>
+                    <div class="hero-actions">
+
+                        <a href="#quick-scan" class="hero-button">
+                            ⚡ Quick Scan
+                        </a>
+
+                        <a href="#investigation" class="hero-button">
+                            ◈ Advanced Investigation
+                        </a>
+
+                    </div>
 
                 </div>
 
@@ -79,8 +77,6 @@
                 </div>
 
             </header>
-
-            <!-- Statistics -->
 
             <div class="stats">
 
@@ -114,8 +110,6 @@
 
             </div>
 
-            <!-- Multi-Agent Intelligence -->
-
             <div class="panel intelligence-panel">
 
                 <div class="section-label">
@@ -139,27 +133,17 @@
                         <defs>
 
                             <linearGradient id="beamGradient">
-                                <stop offset="0%"
-                                      stop-color="#22d3ee"/>
-
-                                <stop offset="50%"
-                                      stop-color="#60a5fa"/>
-
-                                <stop offset="100%"
-                                      stop-color="#8b5cf6"/>
+                                <stop offset="0%" stop-color="#22d3ee"/>
+                                <stop offset="50%" stop-color="#60a5fa"/>
+                                <stop offset="100%" stop-color="#8b5cf6"/>
                             </linearGradient>
 
                             <radialGradient id="coreGradient">
-                                <stop offset="0%"
-                                      stop-color="#164e63"/>
-
-                                <stop offset="100%"
-                                      stop-color="#030712"/>
+                                <stop offset="0%" stop-color="#164e63"/>
+                                <stop offset="100%" stop-color="#030712"/>
                             </radialGradient>
 
                         </defs>
-
-                        <!-- Static Connections -->
 
                         <g class="network-lines"
                            fill="none"
@@ -167,16 +151,11 @@
                            stroke-width="2">
 
                             <path d="M250 80 Q320 80 400 175"/>
-
                             <path d="M250 270 Q320 270 400 175"/>
-
                             <path d="M550 80 Q480 80 400 175"/>
-
                             <path d="M550 270 Q480 270 400 175"/>
 
                         </g>
-
-                        <!-- Animated Connections -->
 
                         <g class="animated-beams"
                            fill="none"
@@ -185,11 +164,8 @@
                            stroke-dasharray="10 18">
 
                             <path d="M250 80 Q320 80 400 175"/>
-
                             <path d="M250 270 Q320 270 400 175"/>
-
                             <path d="M550 80 Q480 80 400 175"/>
-
                             <path d="M550 270 Q480 270 400 175"/>
 
                             <animate
@@ -200,8 +176,6 @@
                                 repeatCount="indefinite"/>
 
                         </g>
-
-                        <!-- Phishing Agent -->
 
                         <g class="network-node">
 
@@ -227,8 +201,6 @@
 
                         </g>
 
-                        <!-- Network Agent -->
-
                         <g class="network-node">
 
                             <rect x="50" y="230"
@@ -252,8 +224,6 @@
                             </text>
 
                         </g>
-
-                        <!-- Malware Agent -->
 
                         <g class="network-node">
 
@@ -279,8 +249,6 @@
 
                         </g>
 
-                        <!-- Log Agent -->
-
                         <g class="network-node">
 
                             <rect x="550" y="230"
@@ -304,8 +272,6 @@
                             </text>
 
                         </g>
-
-                        <!-- Central AI Core -->
 
                         <circle cx="400" cy="175" r="70"
                                 fill="none"
@@ -361,15 +327,168 @@
 
         </section>
 
-        <!-- Investigation Form -->
+        <!-- QUICK SCAN MODE -->
+
+        <section id="quick-scan" class="panel quick-scan-panel">
+
+            <div class="section-label">
+                INSTANT SECURITY INTELLIGENCE
+            </div>
+
+            <h2>⚡ Quick Scan</h2>
+
+            <p>
+                Check suspicious links and files without
+                technical knowledge or security logs.
+            </p>
+
+            <div class="quick-scan-tabs">
+
+                <button type="button"
+                        id="url-tab"
+                        class="scan-tab active">
+                    🔗 Scan URL
+                </button>
+
+                <button type="button"
+                        id="file-tab"
+                        class="scan-tab">
+                    📁 Scan File
+                </button>
+
+            </div>
+
+            <form id="quick-scan-form"
+                  enctype="multipart/form-data">
+
+                <input type="hidden"
+                       name="scan_type"
+                       id="scan-type"
+                       value="url">
+
+                <div id="quick-url-section">
+
+                    <label for="quick-url">
+                        Enter Suspicious URL
+                    </label>
+
+                    <input type="text"
+                           id="quick-url"
+                           name="url"
+                           placeholder="https://example.com"
+                           required>
+
+                    <p class="scan-hint">
+                        Copy and paste the suspicious link.
+                        Do not open it.
+                    </p>
+
+                </div>
+
+                <div id="quick-file-section" hidden>
+
+                    <label for="quick-file">
+                        Upload File for Analysis
+                    </label>
+
+                    <input type="file"
+                           id="quick-file"
+                           name="file"
+                           disabled>
+
+                    <p class="scan-hint">
+                        Maximum request size: 10 MB.
+                        Files are analyzed without execution.
+                    </p>
+
+                </div>
+
+                <button type="submit" id="quick-scan-button">
+                    ⚡ Start Quick Scan
+                </button>
+
+            </form>
+
+            <div id="quick-scan-loading"
+                 class="quick-scan-loading"
+                 hidden>
+
+                <div class="scan-spinner"></div>
+
+                <p>AI Agent is analyzing your input...</p>
+
+            </div>
+
+            <div id="quick-scan-result"
+                 class="quick-scan-result"
+                 aria-live="polite"
+                 hidden>
+
+                <div class="section-label">
+                    SCAN COMPLETE
+                </div>
+
+                <div class="quick-score-container">
+
+                    <h1 id="quick-score">0/100</h1>
+
+                    <span id="quick-risk"
+                          class="quick-risk-badge">
+                        Pending
+                    </span>
+
+                </div>
+
+                <div class="quick-progress">
+                    <div id="quick-progress-bar"></div>
+                </div>
+
+                <h3>Detected Security Indicators</h3>
+
+                <ul id="quick-reasons"></ul>
+
+                <div id="quick-file-details"></div>
+
+                <div class="quick-recommendation">
+
+                    <h3>🛡 Security Recommendation</h3>
+
+                    <p id="quick-recommendation"></p>
+
+                </div>
+
+            </div>
+
+            <p id="quick-scan-error"
+               role="alert"
+               hidden></p>
+
+            <div class="quick-scan-footer">
+
+                <p>✓ No security logs required</p>
+
+                <p>✓ No network statistics required</p>
+
+                <p>✓ Explainable AI analysis</p>
+
+            </div>
+
+            <p class="scan-hint">
+                This tool identifies potential warning signs.
+                A low risk score does not guarantee safety.
+            </p>
+
+        </section>
+
+        <!-- ADVANCED INVESTIGATION -->
 
         <section id="investigation" class="panel">
 
             <div class="section-label">
-                SECURITY WORKSPACE
+                ADVANCED SECURITY WORKSPACE
             </div>
 
-            <h2>New Threat Investigation</h2>
+            <h2>Advanced Threat Investigation</h2>
 
             <p>
                 Submit security indicators for
@@ -460,17 +579,17 @@
 
             </form>
 
-            <!-- Investigation Console -->
-
             <div class="terminal-console"
                  id="terminal-console">
 
                 <div class="terminal-header">
+
                     <span class="terminal-dot red"></span>
                     <span class="terminal-dot yellow"></span>
                     <span class="terminal-dot green"></span>
 
                     <span>Investigation Console</span>
+
                 </div>
 
                 <div id="terminal-output"
@@ -485,7 +604,7 @@
 
         </section>
 
-        <!-- Results -->
+        <!-- THREAT RESULTS -->
 
         <section id="results" class="panel">
 
@@ -507,14 +626,12 @@
             <h3>Security Recommendations</h3>
 
             <ul id="recommendations">
-
                 <li>No investigation performed yet.</li>
-
             </ul>
 
         </section>
 
-        <!-- Dynamic Analytics -->
+        <!-- ANALYTICS -->
 
         <section id="analytics" class="panel">
 
@@ -555,7 +672,7 @@
 
         </section>
 
-        <!-- Knowledge Graph -->
+        <!-- KNOWLEDGE GRAPH -->
 
         <section id="knowledge" class="panel">
 
@@ -579,7 +696,7 @@
 
         </section>
 
-        <!-- History -->
+        <!-- INVESTIGATION HISTORY -->
 
         <section id="history" class="panel">
 
@@ -608,16 +725,13 @@
 
                     </thead>
 
-                    <tbody id="history-table">
-                    </tbody>
+                    <tbody id="history-table"></tbody>
 
                 </table>
 
             </div>
 
         </section>
-
-        <!-- Footer -->
 
         <footer>
 
