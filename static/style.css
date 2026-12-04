@@ -1393,7 +1393,7 @@ footer p:first-child {
     }
 }
 
-/* CYBER SENTINEL â€” WARM LIGHT THEME */
+/* CYBER SENTINEL — WARM LIGHT THEME */
 :root { --cyan:#e94b16; --blue:#e65b08; --purple:#790b83; --dark:#fff4e9; --text:#10162e; --muted:#495267; --green:#16803b; --red:#c62828; --orange:#b65a00; }
 html { color-scheme: light; }
 body { background: radial-gradient(ellipse at 100% 70%, #ffd4df, transparent 48%), linear-gradient(135deg,#fff3e8,#ffead7); background-attachment:fixed; min-height:100vh; }
@@ -1468,6 +1468,7 @@ tr:hover td { background:#ffe8d6; }
 ::selection { background:#c94a12; color:white; }
 a:focus-visible,button:focus-visible { outline-color:#c94a12; }
 @media (max-width:768px) { .premium-hero { min-height:330px; } .stat-card { min-height:0; } .hero-actions { justify-content:center; } }
+
 /* DARK THREAT ANALYTICS ONLY */
 
 #analytics {
@@ -1480,6 +1481,7 @@ a:focus-visible,button:focus-visible { outline-color:#c94a12; }
 #analytics .section-label {
     color: #67e8f9;
     letter-spacing: 2.5px;
+
 }
 
 #analytics h2 {
@@ -1527,5 +1529,3 @@ a:focus-visible,button:focus-visible { outline-color:#c94a12; }
         grid-template-columns: 1fr;
     }
 }
-
-
