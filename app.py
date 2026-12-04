@@ -1,4 +1,4 @@
-
+﻿
 from flask import Flask, render_template, request, jsonify, send_file
 from pathlib import Path
 from werkzeug.utils import secure_filename
@@ -16,12 +16,13 @@ from phishing_agent import detect_phishing
 from malware_agent import detect_malware
 from knowledge_base import inference_engine
 from knowledge_graph import create_knowledge_graph
-from database import create_database, save_investigation, get_investigations
+from database import create_database, save_investigation, get_investigations, restore_demo_history
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
 
 create_database()
+restore_demo_history()
 
 
 @app.route("/")
@@ -168,3 +169,5 @@ def file_too_large(error):
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=8000, debug=False)
+
+

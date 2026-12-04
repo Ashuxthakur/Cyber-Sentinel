@@ -73,3 +73,44 @@ if __name__ == "__main__":
     print("Database location: data/investigations.db")
     print("Total investigations:", len(get_investigations()))
 
+
+def restore_demo_history():
+    demo_path = DB_PATH.parent / "demo_history.json"
+
+    if not demo_path.exists():
+        return
+
+    with sqlite3.connect(DB_PATH) as conn:
+        conn.execute("BEGIN IMMEDIATE")
+
+        count = conn.execute(
+            "SELECT COUNT(*) FROM investigations"
+        ).fetchone()[0]
+
+        if count > 0:
+            return
+
+        records = json.loads(
+            demo_path.read_text(encoding="utf-8")
+        )
+
+        for record in records:
+            conn.execute("""
+                INSERT INTO investigations (
+                    id, date_time, phishing_score,
+                    network_score, malware_score,
+                    log_score, overall_score,
+                    risk, recommendations
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, (
+                record["id"],
+                record["date_time"],
+                record["phishing_score"],
+                record["network_score"],
+                record["malware_score"],
+                record["log_score"],
+                record["overall_score"],
+                record["risk"],
+                record["recommendations"]
+            ))
+
