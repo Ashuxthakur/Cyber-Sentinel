@@ -1469,3 +1469,62 @@ tr:hover td { background:#ffe8d6; }
 a:focus-visible,button:focus-visible { outline-color:#c94a12; }
 @media (max-width:768px) { .premium-hero { min-height:330px; } .stat-card { min-height:0; } .hero-actions { justify-content:center; } }
 }
+/* DARK THREAT ANALYTICS ONLY */
+
+#analytics {
+    background: #0f172a;
+    border: 1px solid #243247;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px #00000025;
+}
+
+#analytics .section-label {
+    color: #67e8f9;
+    letter-spacing: 2.5px;
+}
+
+#analytics h2 {
+    color: #e2e8f0;
+}
+
+#analytics p {
+    color: #94a3b8;
+}
+
+#analytics .analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+#analytics .chart-card {
+    background: #080e1a;
+    border: 1px solid #243247;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: none;
+}
+
+#analytics .chart-card h3 {
+    color: #67e8f9;
+    font-size: 15px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+#analytics .chart-card:hover {
+    border-color: #22d3ee70;
+    box-shadow: 0 0 25px #22d3ee10;
+}
+
+#analytics canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@media (max-width: 768px) {
+    #analytics .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+}
