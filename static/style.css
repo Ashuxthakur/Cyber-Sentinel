@@ -1,4 +1,4 @@
-﻿/* CYBER SENTINEL - PREMIUM SECURITY DASHBOARD */
+/* CYBER SENTINEL - PREMIUM SECURITY DASHBOARD */
 
 * {
     margin: 0;
@@ -733,7 +733,7 @@ button:focus-visible {
 }
 
 #terminal-output::after {
-    content: "â–Œ";
+    content: "\2588";
     color: #22d3ee;
     animation: cursorBlink 1s steps(1) infinite;
 }
